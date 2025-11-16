@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test 7 - El Gótico, un arte urbano</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+            "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 0% 0%, #38bdf8 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, #a855f7 0, transparent 45%),
+                    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 40%),
+                    #020617;
+        color: #0f172a;
+    }
+
+    .shell {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.82);
+        border-radius: 24px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        margin: 0 0 3px;
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f9fafb;
+    }
+
+    .tagline {
+        text-align:center;
+        font-size:0.9rem;
+        color:#9ca3af;
+        margin-bottom:16px;
+    }
+
+    .pill-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        margin-bottom:14px;
+        font-size:0.8rem;
+        color:#9ca3af;
+    }
+    .pill {
+        padding:5px 11px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.6);
+        background:rgba(15,23,42,0.8);
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+    }
+    .pill span.dot {
+        display:inline-block;
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#22c55e;
+    }
+
+    .progress-wrap { margin-bottom:10px; }
+    .progress-bar-bg {
+        width:100%;
+        height:9px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(55,65,81,0.9);
+        overflow:hidden;
+    }
+    .progress-bar-fill {
+        height:100%;
+        width:0%;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22c55e,#38bdf8,#a855f7);
+        box-shadow:0 0 8px rgba(56,189,248,0.8);
+        transition:width 0.28s ease;
+    }
+    .progress-label {
+        margin-top:4px;
+        font-size:0.78rem;
+        text-align:right;
+        color:#9ca3af;
+    }
+
+    .question-block { margin-top:12px; }
+
+    .question-text { margin-bottom:12px; }
+    .q-es {
+        display:block;
+        font-size:1.02rem;
+        font-weight:600;
+        color:#e5e7eb;
+        margin-bottom:3px;
+    }
+    .q-ua {
+        display:block;
+        font-size:0.94rem;
+        font-style:italic;
+        color:#cbd5f5;
+        opacity:0.9;
+    }
+
+    .options { margin-top:10px; }
+
+    .option {
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.5);
+        padding:9px 11px 8px;
+        margin-bottom:8px;
+        display:flex;
+        align-items:flex-start;
+        gap:8px;
+        cursor:pointer;
+        background:radial-gradient(circle at 0 0,rgba(148,163,184,0.18),transparent 60%);
+        transition:border-color 0.15s ease,transform 0.05s ease,background 0.15s ease;
+    }
+    .option:hover {
+        border-color:#38bdf8;
+        transform:translateY(-1px);
+        background:radial-gradient(circle at 0 0,rgba(56,189,248,0.22),transparent 65%);
+    }
+    .option input {
+        margin-top:4px;
+        accent-color:#38bdf8;
+        cursor:pointer;
+    }
+    .option-text { font-size:0.95rem; color:#e5e7eb; }
+    .option-text .es {
+        display:block;
+        font-weight:500;
+    }
+    .option-text .ua {
+        display:block;
+        font-size:0.9rem;
+        font-style:italic;
+        color:#cbd5f5;
+        opacity:0.95;
+        margin-top:2px;
+    }
+
+    .short-answer {
+        width:100%;
+        margin-top:8px;
+        padding:10px 12px;
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:rgba(15,23,42,0.8);
+        color:#e5e7eb;
+        font-size:0.97rem;
+        outline:none;
+        transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
+    }
+    .short-answer::placeholder { color:#6b7280; }
+    .short-answer:focus {
+        border-color:#38bdf8;
+        box-shadow:0 0 0 1px rgba(56,189,248,0.55);
+        background:rgba(15,23,42,0.95);
+    }
+
+    .nav-row {
+        margin-top:18px;
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .btn {
+        border-radius:999px;
+        border:none;
+        padding:9px 18px;
+        font-size:0.92rem;
+        font-weight:500;
+        cursor:pointer;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        transition:transform 0.07s ease,box-shadow 0.2s ease,background 0.15s ease,color 0.15s ease;
+        white-space:nowrap;
+    }
+
+    .btn-primary {
+        background:linear-gradient(135deg,#38bdf8,#6366f1);
+        color:#0f172a;
+        box-shadow:0 14px 30px rgba(56,189,248,0.45);
+    }
+    .btn-primary:hover {
+        transform:translateY(-1px);
+        box-shadow:0 18px 40px rgba(56,189,248,0.6);
+        background:linear-gradient(135deg,#22c55e,#6366f1);
+    }
+
+    .btn-ghost {
+        background:transparent;
+        color:#e5e7eb;
+        border:1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+        background:rgba(15,23,42,0.85);
+        transform:translateY(-1px);
+    }
+
+    .btn:disabled {
+        opacity:0.4;
+        cursor:default;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .hint {
+        margin-top:6px;
+        font-size:0.78rem;
+        color:#9ca3af;
+    }
+
+    .hidden { display:none; }
+
+    #result-card h2 { font-size:1.3rem; }
+
+    .summary {
+        margin-top:10px;
+        font-size:0.96rem;
+        color:#e5e7eb;
+    }
+    .summary strong { color:#a5b4fc; }
+
+    .list-fails {
+        margin-top:12px;
+        max-height:220px;
+        overflow-y:auto;
+        padding-right:6px;
+        font-size:0.9rem;
+        color:#e5e7eb;
+    }
+    .list-fails li {
+        margin-bottom:8px;
+        padding-bottom:6px;
+        border-bottom:1px dashed rgba(148,163,184,0.45);
+    }
+    .list-fails .es {
+        display:block;
+        font-weight:500;
+    }
+    .list-fails .ua {
+        display:block;
+        font-style:italic;
+        color:#cbd5f5;
+        margin-top:2px;
+    }
+
+    .retry-row {
+        margin-top:16px;
+        text-align:center;
+    }
+
+    @media (max-width:640px){
+        .card{padding:18px 16px 16px;border-radius:18px;}
+        h1{font-size:1.2rem;}
+        .nav-row{flex-direction:column-reverse;}
+        .btn{width:100%;justify-content:center;}
+        .progress-label{text-align:left;}
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- TARJETA DEL TEST -->
+    <div id="test-card" class="card">
+        <div class="card-inner">
+            <h1>Test 7 · El Gótico, un arte urbano</h1>
+            <div class="tagline">Geografía e Historia · Español 🇪🇸 · Українська 🇺🇦</div>
+
+            <div class="pill-row">
+                <div class="pill">
+                    <span class="dot"></span>
+                    <span>Bloque 7 · Arte gótico</span>
+                </div>
+                <div class="pill">
+                    <span>Modo práctica</span>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div id="progress-label" class="progress-label"></div>
+            </div>
+
+            <div id="question-container" class="question-block"></div>
+        </div>
+    </div>
+
+    <!-- TARJETA DE RESULTADOS -->
+    <div id="result-card" class="card hidden">
+        <div class="card-inner" id="result-content"></div>
+    </div>
+</div>
+
+<script>
+// -----------------------------
+// PREGUNTAS TEST 7 – El Gótico, un arte urbano
+// -----------------------------
+const preguntas = [
+    {
+        tipo: "multi",
+        es: "¿En qué contexto nacieron las catedrales góticas?",
+        ua: "У якому контексті виникли готичні собори?",
+        opciones: [
+            { es: "En el mundo rural aislado", ua: "В ізольованому сільському світі" },                  // 0
+            { es: "En las ciudades en expansión y en crecimiento económico", ua: "У містах, що розросталися та багатіли" }, // 1 ✔
+            { es: "En los monasterios alejados de las ciudades", ua: "У монастирях далеко від міст" }    // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Cuál es el elemento arquitectónico típico del Gótico?",
+        ua: "Який архітектурний елемент є типовим для готики?",
+        opciones: [
+            { es: "El arco de medio punto", ua: "Напівциркульна арка" },         // 0
+            { es: "El arco apuntado u ojival", ua: "Стрілчаста (загострена) арка" }, // 1 ✔
+            { es: "El techo plano de madera", ua: "Плоска дерев’яна стеля" }     // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué estructura permite elevar mucho la altura de las naves?",
+        ua: "Яка конструкція дозволяла значно піднімати висоту нефів?",
+        opciones: [
+            { es: "La bóveda de cañón románica", ua: "Романський циліндричний склепіння" }, // 0
+            { es: "La bóveda de crucería", ua: "Ребристе (хрестове) склепіння" },             // 1 ✔
+            { es: "El techo adintelado", ua: "Балочне перекриття" }                          // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué función tenían los arbotantes y los contrafuertes?",
+        ua: "Яку функцію виконували аркбутани та контрфорси?",
+        opciones: [
+            { es: "Sujetar los muros y desviar los empujes de las bóvedas", ua: "Укріплювати стіни й відводити тиск склепінь" }, // 0 ✔
+            { es: "Decorar solo la fachada principal", ua: "Служити лише для оздоби фасаду" },                                   // 1
+            { es: "Sujetar las campanas", ua: "Тримати дзвони" }                                                                // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué característica define el interior de las catedrales góticas?",
+        ua: "Яка риса визначає інтер’єр готичних соборів?",
+        opciones: [
+            { es: "Oscuridad y muros casi sin ventanas", ua: "Темрява й стіни майже без вікон" }, // 0
+            { es: "Mucha luz gracias a grandes vidrieras", ua: "Багато світла завдяки великим вітражам" }, // 1 ✔
+            { es: "Techos de madera muy bajos", ua: "Дуже низькі дерев’яні стелі" }             // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué eran las vidrieras góticas?",
+        ua: "Що таке готичні вітражі?",
+        opciones: [
+            { es: "Pinturas sobre tabla", ua: "Живопис на дошці" },                            // 0
+            { es: "Cristales de colores con escenas religiosas e históricas", ua: "Кольорове скло із релігійними й історичними сценами" }, // 1 ✔
+            { es: "Techos de cristal planos", ua: "Плоскі скляні стелі" }                      // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Dónde se situaban las esculturas más importantes en las catedrales góticas?",
+        ua: "Де розташовували найважливіші скульптури в готичних соборах?",
+        opciones: [
+            { es: "En las portadas y en los pórticos de entrada", ua: "На порталів і біля головних входів" }, // 0 ✔
+            { es: "Solo en el interior del altar", ua: "Лише всередині вівтаря" },                            // 1
+            { es: "En los sótanos", ua: "У підвалах" }                                                        // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Cómo eran las figuras de la escultura gótica en comparación con el Románico?",
+        ua: "Якими були постаті готичної скульптури порівняно з романською?",
+        opciones: [
+            { es: "Más rígidas y geométricas", ua: "Більш застиглими й геометричними" },           // 0
+            { es: "Más alargadas y expresivas", ua: "Більш витягнутими й виразними" },             // 1 ✔
+            { es: "Completamente abstractas", ua: "Повністю абстрактними" }                       // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué temas predominaban en la pintura gótica?",
+        ua: "Які теми переважали в готичному живописі?",
+        opciones: [
+            { es: "Escenas religiosas y de la vida cotidiana", ua: "Релігійні сцени та епізоди повсякденного життя" }, // 0 ✔
+            { es: "Solo paisajes sin personas", ua: "Лише пейзажі без людей" },                                       // 1
+            { es: "Escenas exclusivamente militares", ua: "Виключно військові сцени" }                               // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué relación tenían las catedrales góticas con la ciudad?",
+        ua: "Який зв’язок мали готичні собори з містом?",
+        opciones: [
+            { es: "Eran el centro religioso y símbolo del orgullo ciudadano", ua: "Вони були релігійним центром і символом гордості містян" }, // 0 ✔
+            { es: "Solo servían como almacenes", ua: "Служили лише складами" },                         // 1
+            { es: "Eran fortalezas militares sin función religiosa", ua: "Були військовими фортецями без релігійної функції" } // 2
+        ],
+        correcta: 0
+    },
+
+    // 5 CORTAS
+    {
+        tipo: "corta",
+        es: "Escribe el nombre del estilo artístico que sucedió al Románico en las ciudades.",
+        ua: "Напиши назву художнього стилю, який прийшов на зміну романському в містах.",
+        respuesta: "Gótico"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre del tipo de arco típico del arte gótico.",
+        ua: "Напиши назву типового для готики виду арки.",
+        respuesta: "arco ojival"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de la estructura que sostiene las bóvedas desde el exterior.",
+        ua: "Напиши назву конструкції, що підтримує склепіння ззовні.",
+        respuesta: "arbotante"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de las ventanas de colores con escenas religiosas.",
+        ua: "Напиши назву кольорових вікон зі сценами на релігійні теми.",
+        respuesta: "vidrieras"
+    },
+    {
+        tipo: "corta",
+        es: "¿Cómo se llama el tipo de bóveda gótica formada por nervios cruzados?",
+        ua: "Як називається готичне склепіння, утворене перехресними ребрами?",
+        respuesta: "bóveda de crucería"
+    }
+];
+
+// -----------------------------
+// ORDEN ALEATORIO
+// -----------------------------
+let orden = [...preguntas.keys()];
+
+function barajar(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+barajar(orden);
+
+let indice = 0; // posición dentro de 'orden'
+let respuestasUsuario = new Array(preguntas.length).fill(null);
+
+function actualizarProgreso() {
+    const barra = document.getElementById("progress-bar");
+    const label = document.getElementById("progress-label");
+    const porcentaje = ((indice + 1) / preguntas.length) * 100;
+    barra.style.width = porcentaje + "%";
+    label.textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
+}
+
+function renderPregunta() {
+    const cont = document.getElementById("question-container");
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    actualizarProgreso();
+
+    let html = `
+        <div class="question-text">
+            <span class="q-es">${q.es}</span>
+            <span class="q-ua">${q.ua}</span>
+        </div>
+    `;
+
+    if (q.tipo === "multi") {
+        html += `<div class="options">`;
+        const respGuardada = respuestasUsuario[idxPregunta];
+        q.opciones.forEach((op, iOp) => {
+            const checked = respGuardada === iOp ? "checked" : "";
+            html += `
+                <label class="option">
+                    <input type="radio" name="resp" value="${iOp}" ${checked}>
+                    <div class="option-text">
+                        <span class="es">${op.es}</span>
+                        <span class="ua">${op.ua}</span>
+                    </div>
+                </label>
+            `;
+        });
+        html += `</div>`;
+    } else {
+        const valor = respuestasUsuario[idxPregunta] ?? "";
+        html += `
+            <input
+                id="short-answer"
+                class="short-answer"
+                type="text"
+                value="${valor}"
+                placeholder="Escribe tu respuesta · Напиши відповідь"
+            >
+            <div class="hint">1–2 palabras son suficientes · 1–2 слова достатньо</div>
+        `;
+    }
+
+    html += `
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="anterior()" ${indice === 0 ? "disabled" : ""}>
+                ◀ Anterior
+            </button>
+            <button class="btn btn-primary" onclick="siguiente()">
+                ${indice === preguntas.length - 1 ? "Terminar test" : "Siguiente ▶"}
+            </button>
+        </div>
+    `;
+
+    cont.innerHTML = html;
+}
+
+function guardarRespuestaActual() {
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    if (q.tipo === "multi") {
+        const marcada = document.querySelector("input[name='resp']:checked");
+        if (!marcada) return false;
+        respuestasUsuario[idxPregunta] = parseInt(marcada.value);
+        return true;
+    } else {
+        const input = document.getElementById("short-answer");
+        if (!input) return false;
+        const valor = input.value.trim();
+        if (valor === "") return false;
+        respuestasUsuario[idxPregunta] = valor;
+        return true;
+    }
+}
+
+function siguiente() {
+    if (!guardarRespuestaActual()) {
+        return; // no avanza si no responde
+    }
+    indice++;
+    if (indice >= preguntas.length) {
+        mostrarResultados();
+    } else {
+        renderPregunta();
+    }
+}
+
+function anterior() {
+    if (indice === 0) return;
+    indice--;
+    renderPregunta();
+}
+
+function mostrarResultados() {
+    const testCard = document.getElementById("test-card");
+    const resultCard = document.getElementById("result-card");
+    const resultContent = document.getElementById("result-content");
+
+    testCard.classList.add("hidden");
+    resultCard.classList.remove("hidden");
+
+    let correctas = 0;
+    const fallos = [];
+
+    preguntas.forEach((q, idx) => {
+        const resp = respuestasUsuario[idx];
+        if (resp === null) {
+            fallos.push(q);
+            return;
+        }
+        if (q.tipo === "multi") {
+            if (resp === q.correcta) correctas++;
+            else fallos.push(q);
+        } else {
+            const esperado = q.respuesta.toLowerCase().trim();
+            const dado = String(resp).toLowerCase().trim();
+            if (dado === esperado) correctas++;
+            else fallos.push(q);
+        }
+    });
+
+    const total = preguntas.length;
+    const errores = total - correctas;
+
+    let html = `
+        <h2>Resultados del test</h2>
+        <div class="summary">
+            ✅ Aciertos: <strong>${correctas}</strong><br>
+            ❌ Errores: <strong>${errores}</strong>
+        </div>
+    `;
+
+    if (fallos.length > 0) {
+        html += `<div class="summary" style="margin-top:10px;">
+            Preguntas que deberías repasar:
+        </div>
+        <ul class="list-fails">
+        `;
+        fallos.forEach(q => {
+            html += `
+                <li>
+                    <span class="es">${q.es}</span>
+                    <span class="ua">${q.ua}</span>
+                </li>
+            `;
+        });
+        html += `</ul>`;
+    }
+
+    html += `
+        <div class="retry-row">
+            <button class="btn btn-primary" onclick="location.reload()">
+                🔁 Volver a hacer el test
+            </button>
+        </div>
+    `;
+
+    resultContent.innerHTML = html;
+}
+
+// Iniciar
+renderPregunta();
+</script>
+</body>
+</html>
